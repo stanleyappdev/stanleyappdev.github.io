@@ -1,0 +1,49 @@
+{
+  "id": "cm2026",
+  "start": "2026-11-27T00:00:00Z",
+  "end": "2026-11-30T22:00:00Z",
+  "badge": "−67%",
+  "title": {
+    "en": "Cyber Monday",
+    "fr": "Cyber Monday",
+    "es": "Cyber Monday",
+    "de": "Cyber Monday"
+  },
+  "headline": {
+    "en": "SipFlow Plus Lifetime",
+    "fr": "SipFlow Plus à vie",
+    "es": "SipFlow Plus de por vida",
+    "de": "SipFlow Plus Lifetime"
+  },
+  "text": {
+    "en": "Pay once. Yours forever.",
+    "fr": "Un seul paiement. À vous pour toujours.",
+    "es": "Pagas una vez. Tuyo para siempre.",
+    "de": "Einmal zahlen. Für immer deins."
+  },
+  "endsIn": {
+    "en": "Ends in",
+    "fr": "Fin dans",
+    "es": "Termina en",
+    "de": "Endet in"
+  },
+  "units": {
+    "en": "day,hrs,min,sec",
+    "fr": "j,h,min,s",
+    "es": "d,h,min,s",
+    "de": "Tg,Std,Min,Sek"
+  },
+  "button": {
+    "en": "Get Lifetime −67%",
+    "fr": "Obtenir à vie −67 %",
+    "es": "Conseguir de por vida −67 %",
+    "de": "Lifetime holen −67 %"
+  },
+  "note": {
+    "en": "Code BLACKFRIDAY is filled in for you.",
+    "fr": "Le code BLACKFRIDAY est déjà saisi.",
+    "es": "El código BLACKFRIDAY ya está puesto.",
+    "de": "Der Code BLACKFRIDAY ist schon eingetragen."
+  },
+  "iosURL": "https://apps.apple.com/redeem?ctx=offercodes&id=6819768243&code=BLACKFRIDAY"
+}
