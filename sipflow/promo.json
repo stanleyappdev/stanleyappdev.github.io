@@ -1,13 +1,45 @@
 {
-  "id": "cm2026",
-  "start": "2026-11-27T00:00:00Z",
-  "end": "2026-11-30T22:00:00Z",
-  "badge": "−67%",
+  "id": "holiday2026",
+  "kind": "card",
+  "percent": 50,
+  "start": "2026-12-18T22:00:00Z",
+  "end": "2027-01-07T22:00:00Z",
+  "badge": "−50%",
   "title": {
-    "en": "Cyber Monday",
-    "fr": "Cyber Monday",
-    "es": "Cyber Monday",
-    "de": "Cyber Monday"
+    "en": "Holiday sale",
+    "fr": "Soldes des fêtes",
+    "es": "Oferta navideña",
+    "de": "Festtags-Sale"
+  },
+  "short": {
+    "en": "Plus Lifetime",
+    "fr": "Plus à vie",
+    "es": "Plus de por vida",
+    "de": "Plus Lifetime"
+  },
+  "iosShort": {
+    "en": "Plus Forever",
+    "fr": "Plus à vie",
+    "es": "Plus para siempre",
+    "de": "Plus für immer"
+  },
+  "cardText": {
+    "en": "Half price for the holidays. Pay once, keep Plus forever.",
+    "fr": "Moitié prix pour les fêtes. Payez une fois, gardez Plus pour toujours.",
+    "es": "A mitad de precio por las fiestas. Pagas una vez y Plus es tuyo para siempre.",
+    "de": "Halber Preis zu den Feiertagen. Einmal zahlen, Plus für immer behalten."
+  },
+  "daysLeft": {
+    "en": "Ends in {n} days",
+    "fr": "Fin dans {n} jours",
+    "es": "Termina en {n} días",
+    "de": "Endet in {n} Tagen"
+  },
+  "lastDay": {
+    "en": "Last day",
+    "fr": "Dernier jour",
+    "es": "Último día",
+    "de": "Letzter Tag"
   },
   "headline": {
     "en": "SipFlow Plus Lifetime",
@@ -16,10 +48,10 @@
     "de": "SipFlow Plus Lifetime"
   },
   "text": {
-    "en": "Pay once. Yours forever.",
-    "fr": "Un seul paiement. À vous pour toujours.",
-    "es": "Pagas una vez. Tuyo para siempre.",
-    "de": "Einmal zahlen. Für immer deins."
+    "en": "Half price. Pay once, yours forever.",
+    "fr": "Moitié prix. Un seul paiement, à vous pour toujours.",
+    "es": "A mitad de precio. Pagas una vez, tuyo para siempre.",
+    "de": "Halber Preis. Einmal zahlen, für immer deins."
   },
   "endsIn": {
     "en": "Ends in",
@@ -34,16 +66,21 @@
     "de": "Tg,Std,Min,Sek"
   },
   "button": {
-    "en": "Get Lifetime −67%",
-    "fr": "Obtenir à vie −67 %",
-    "es": "Conseguir de por vida −67 %",
-    "de": "Lifetime holen −67 %"
+    "en": "Get Plus Lifetime −50%",
+    "fr": "Obtenir Plus à vie −50 %",
+    "es": "Conseguir Plus de por vida −50 %",
+    "de": "Plus Lifetime holen −50 %"
   },
   "note": {
-    "en": "Code BLACKFRIDAY is filled in for you.",
-    "fr": "Le code BLACKFRIDAY est déjà saisi.",
-    "es": "El código BLACKFRIDAY ya está puesto.",
-    "de": "Der Code BLACKFRIDAY ist schon eingetragen."
+    "en": "Until January 7.",
+    "fr": "Jusqu’au 7 janvier.",
+    "es": "Hasta el 7 de enero.",
+    "de": "Bis 7. Januar."
   },
-  "iosURL": "https://apps.apple.com/redeem?ctx=offercodes&id=6819768243&code=BLACKFRIDAY"
+  "androidNote": {
+    "en": "Until January 7.",
+    "fr": "Jusqu’au 7 janvier.",
+    "es": "Hasta el 7 de enero.",
+    "de": "Bis 7. Januar."
+  }
 }
