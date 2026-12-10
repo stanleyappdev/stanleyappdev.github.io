@@ -112,6 +112,36 @@
         "#123E73"
       ],
       "accent": "#3DF2FF"
+    },
+    {
+      "id": "holiday-2026",
+      "start": "2026-12-11T00:00:00Z",
+      "end": "2027-01-02T22:00:00Z",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "plan": "lifetime",
+      "title": {
+        "en": "Holiday Sale",
+        "uk": "Святковий розпродаж",
+        "fr": "Soldes des fêtes",
+        "de": "Feiertagsangebot",
+        "es": "Oferta navideña"
+      },
+      "subtitle": {
+        "en": "Half price, once a year. Pay once, keep Pro forever.",
+        "uk": "Пів ціни, раз на рік. Платите раз, Pro назавжди.",
+        "fr": "Moitié prix, une fois par an. Payez une fois, gardez Pro pour toujours.",
+        "de": "Halber Preis, einmal im Jahr. Einmal zahlen, Pro für immer behalten.",
+        "es": "Mitad de precio, una vez al año. Paga una vez y quédate Pro para siempre."
+      },
+      "colors": [
+        "#081A2B",
+        "#0F3B2C"
+      ],
+      "accent": "#F6C453",
+      "decor": "snow"
     }
   ]
 }
