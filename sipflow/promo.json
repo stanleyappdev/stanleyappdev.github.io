@@ -2,8 +2,8 @@
   "id": "holiday2026",
   "kind": "card",
   "percent": 50,
-  "start": "2026-12-17T08:00:00Z",
-  "end": "2027-01-03T22:00:00Z",
+  "start": "2026-12-12T14:00:00Z",
+  "end": "2027-01-07T22:00:00Z",
   "badge": "−50%",
   "title": {
     "en": "Holiday sale",
@@ -72,15 +72,15 @@
     "de": "Plus Lifetime holen −50 %"
   },
   "note": {
-    "en": "Until January 3.",
-    "fr": "Jusqu’au 3 janvier.",
-    "es": "Hasta el 3 de enero.",
-    "de": "Bis 3. Januar."
+    "en": "Until January 7.",
+    "fr": "Jusqu’au 7 janvier.",
+    "es": "Hasta el 7 de enero.",
+    "de": "Bis 7. Januar."
   },
   "androidNote": {
-    "en": "Until January 3.",
-    "fr": "Jusqu’au 3 janvier.",
-    "es": "Hasta el 3 de enero.",
-    "de": "Bis 3. Januar."
+    "en": "Until January 7.",
+    "fr": "Jusqu’au 7 janvier.",
+    "es": "Hasta el 7 de enero.",
+    "de": "Bis 7. Januar."
   }
 }
