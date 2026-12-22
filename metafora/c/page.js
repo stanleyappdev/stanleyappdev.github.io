@@ -91,9 +91,14 @@ if (typeof module !== "undefined") module.exports = MetaforaRender;
 // {v:1, t:title, x:text, o:source, f:format, p:[topics], i:key idea}, written by the app.
 (function () {
   var APP_ID = "6819642218", PACKAGE = "com.metafora.app", PT = "129568531";
-  var apple = "https://apps.apple.com/app/apple-store/id" + APP_ID + "?pt=" + PT + "&ct=share-card&mt=8";
+  // ?src=pinterest on a card link names the place it was posted, so its installs and sales are counted
+  // apart from cards people share themselves (App Store campaign, Play install referrer).
+  var src = (new URLSearchParams(location.search).get("src") || "").toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24);
+  var tag = src ? src + "-card" : "share-card";
+  var apple = "https://apps.apple.com/app/apple-store/id" + APP_ID + "?pt=" + PT + "&ct=" + tag + "&mt=8";
   var play = "https://play.google.com/store/apps/details?id=" + PACKAGE +
-    "&referrer=" + encodeURIComponent("utm_source=share&utm_medium=card&utm_campaign=share-card");
+    "&referrer=" + encodeURIComponent("utm_source=" + (src || "share") + "&utm_medium=card&utm_campaign=" + tag);
   var ua = navigator.userAgent || "";
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
   var android = /Android/.test(ua);
@@ -153,6 +158,9 @@ if (typeof module !== "undefined") module.exports = MetaforaRender;
 
   document.addEventListener("DOMContentLoaded", function () {
     stores(document);
+    // "Someone shared this card with you" is not true for a post.
+    var note = src && document.querySelector(".locked h2 + p");
+    if (note) note.hidden = true;
     sheet();
     own();
   });
