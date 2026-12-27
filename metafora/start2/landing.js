@@ -44,50 +44,67 @@
   var sale = function () {
     var ms = end - Date.now(), on = ms > 0, h = Math.ceil(ms / 36e5), d = Math.floor(ms / 864e5);
     $("#strip").hidden = $("[data-old]").hidden = $("[data-sale]").hidden = !on;
-    $("[data-nosale]").hidden = on;
-    $("[data-price]").textContent = on ? "38,99 $" : "59,99 $";
+    all("[data-price]").forEach(function (e) { e.textContent = on ? "38,99 $" : "59,99 $"; });
     all("[data-left]").forEach(function (e) { e.textContent = d ? "Ще " + plural(d, "день", "дні", "днів") : "Ще " + plural(h, "година", "години", "годин"); });
     if (!on) clearInterval(timer);
   };
   var timer = setInterval(sale, 60000);
   sale();
 
-  // The ticker needs a second copy to loop without a seam.
-  $("#ticker").innerHTML += $("#ticker").innerHTML;
+  // App clips load and play only while they are on screen; a tap pauses. With reduced motion they wait for a tap.
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var clips = all("video[data-src]");
+  var play = function (v) {
+    if (!v.src) v.src = v.dataset.src;
+    var p = v.play();
+    if (p) p.catch(function () {});
+  };
+  clips.forEach(function (v) {
+    v.muted = true;
+    v.addEventListener("click", function () { if (v.paused) { v.dataset.held = ""; play(v); } else { v.dataset.held = "1"; v.pause(); } });
+  });
+  if (!calm && "IntersectionObserver" in window) {
+    var watch = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) e.target.pause(); else if (!e.target.dataset.held) play(e.target); });
+    }, { threshold: .35 });
+    clips.forEach(function (v) { watch.observe(v); });
+  }
 
-  var rail = $("#rail");
-  all("[data-scroll]").forEach(function (b) {
-    b.addEventListener("click", function () { rail.scrollBy({ left: b.dataset.scroll * 628, behavior: "smooth" }); });
+  // Tag cloud: a tap shows how many cards a tag has and three of their names; the keys light up one kind of tags.
+  var tags = $("#tags"), found = $("#found");
+  tags.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    all("#tags .on").forEach(function (x) { x.classList.remove("on"); });
+    b.classList.add("on");
+    found.textContent = "";
+    var n = document.createElement("b");
+    n.textContent = b.textContent + ": " + b.dataset.n;
+    found.append(n);
+    found.classList.add("has");
+    b.dataset.c.split("|").forEach(function (c) { var s = document.createElement("span"); s.textContent = c; found.append(s); });
+  });
+  all("[data-k]").forEach(function (k) {
+    k.addEventListener("click", function () {
+      var on = k.getAttribute("aria-pressed") !== "true";
+      all("[data-k]").forEach(function (x) { x.setAttribute("aria-pressed", String(on && x === k)); });
+      tags.dataset.only = on ? k.dataset.k : "";
+    });
   });
 
-  var tabs = all("[role=tab]");
-  var pick = function (t) {
-    tabs.forEach(function (x) {
-      var on = x === t;
-      x.setAttribute("aria-selected", on);
-      x.tabIndex = on ? 0 : -1;
-      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
-    });
-  };
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { pick(t); });
-    t.addEventListener("keydown", function (e) {
-      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (step) { var n = tabs[(i + step + tabs.length) % tabs.length]; pick(n); n.focus(); }
-    });
+  $("#more").addEventListener("click", function () {
+    $("#grid").classList.add("open");
+    this.parentNode.hidden = true;
   });
 
   // Free cards from the library: id, title, a piece of the text, one of its questions.
   var deck = [
-    [16, "Доглядач маяка", "Доглядач щоночі чистить лампу й стежить, щоб світло не згасло. Кораблів, яким він допомагає, він майже ніколи не бачить.", "Хто може бути вашими «кораблями», яких ви не бачите?", "mayak"],
-    [14, "Рюкзак із камінням", "Людина роками несе рюкзак із камінням і вже не пам’ятає, коли поклала туди кожен камінь.", "Котрий камінь ви поклали самі, а котрий вам дали нести інші?", "backpack"],
-    [5, "Пасажири в автобусі", "Ви ведете автобус свого життя. Страхи, сумніви й самокритичні думки вимагають: «Повертай ліворуч». Але взяти кермо вони не можуть.", "Куди ви хочете вести свій автобус?", "bus"],
-    [30016, "Заздрість як ліхтарик", "У темній коморі ліхтарик раптом висвітив коробку з фарбами. Світло лише допомогло побачити те, повз що господар давно проходив.", "На що спрямований ваш ліхтарик?", "lamp"],
-    [30068, "Кордони як паркан із хвірткою", "Паркан показує, де починається ваш сад. Хвіртка дозволяє впускати гостей і зачиняти її, коли потрібен відпочинок.", "Де мій паркан нечіткий?", "fence"],
-    [36065, "Потяг запізнюється", "Потяг уже другу годину стоїть посеред поля. Один пасажир подумки сперечається з машиністом. Пасажирка навпроти дістає книжку.", "Що у вашому житті зараз схоже на потяг, який неможливо пришвидшити?", "train"],
-    [36071, "Слон на тонкій мотузці", "Слон виріс і міг би висмикнути кілок разом із землею. Його тримає вже не мотузка, а пам’ять про те, що смикатися марно.", "Яка «мотузка» тримає вас із тих часів, коли ви справді були меншими й слабшими?", "elephant"],
-    [30050, "Покликання як річка", "Річка зустрічає каміння, розгалужується, приймає притоки. Якщо шукати її лише там, де вона була десять років тому, можна не помітити теперішнього русла.", "Куди хочу спрямувати сили зараз?", "river"],
-    [104, "Канат із монстром", "Ви тягнете канат, на іншому кінці монстр. Чим сильніше тягнете ви, тим сильніше тягне він. Але канат можна відпустити.", "Що відбувається, коли ви хоч на мить відпускаєте канат?", "tug"]
+    [16, "Доглядач маяка", "Доглядач щоночі чистить лампу й стежить, щоб світло не згасло. Кораблів, яким він допомагає, він майже ніколи не бачить.", "Хто може бути вашими «кораблями», яких ви не бачите?", "ships"],
+    [14, "Рюкзак із камінням", "Людина роками несе рюкзак із камінням і вже не пам’ятає, коли поклала туди кожен камінь.", "Котрий камінь ви поклали самі, а котрий вам дали нести інші?", "shoes"],
+    [5, "Пасажири в автобусі", "Ви ведете автобус свого життя. Страхи, сумніви й самокритичні думки вимагають: «Повертай ліворуч». Але взяти кермо вони не можуть.", "Куди ви хочете вести свій автобус?", "traders"],
+    [30016, "Заздрість як ліхтарик", "У темній коморі ліхтарик раптом висвітив коробку з фарбами. Світло лише допомогло побачити те, повз що господар давно проходив.", "На що спрямований ваш ліхтарик?", "candle"],
+    [30068, "Кордони як паркан із хвірткою", "Паркан показує, де починається ваш сад. Хвіртка дозволяє впускати гостей і зачиняти її, коли потрібен відпочинок.", "Де мій паркан нечіткий?", "garden"],
+    [30050, "Покликання як річка", "Річка зустрічає каміння, розгалужується, приймає притоки. Якщо шукати її лише там, де вона була десять років тому, можна не помітити теперішнього русла.", "Куди хочу спрямувати сили зараз?", "oxbow"]
   ];
   var left = [], fan = $("#fan"), drawn = $("#drawn");
   var next = function () {
@@ -119,13 +136,13 @@
     fan.querySelector("button").focus({ preventScroll: true });
   });
 
-  // The button at the bottom of a phone shows between the hero and the download section.
+  // The button at the bottom of a phone hides while the hero button or the price is on screen.
   if ("IntersectionObserver" in window) {
     var seen = new Map();
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
       $("#sticky").classList.toggle("on", !Array.from(seen.values()).some(Boolean));
     });
-    [$(".act"), $("#download")].forEach(function (e) { io.observe(e); });
+    [$(".act"), $("#cloud"), $("#price"), $(".final")].forEach(function (e) { io.observe(e); });
   }
 })();
