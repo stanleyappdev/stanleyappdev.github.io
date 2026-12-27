@@ -84,12 +84,30 @@
     found.classList.add("has");
     b.dataset.c.split("|").forEach(function (c) { var s = document.createElement("span"); s.textContent = c; found.append(s); });
   });
+  // On a phone the cloud is short: sets of words take turns while it is on screen. A tap holds the set for a while.
+  var sets = all("#tags .set"), turn = 0, hold = 0, inView = false;
+  if (!calm && "IntersectionObserver" in window) {
+    tags.classList.add("live");
+    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: .3 }).observe(tags);
+    tags.addEventListener("click", function () { hold = Date.now() + 9000; });
+    setInterval(function () {
+      if (!inView || document.hidden || tags.dataset.only || Date.now() < hold || innerWidth > 620) return;
+      sets[turn].classList.remove("show");
+      turn = (turn + 1) % sets.length;
+      sets[turn].classList.add("show");
+    }, 4200);
+  }
   all("[data-k]").forEach(function (k) {
     k.addEventListener("click", function () {
       var on = k.getAttribute("aria-pressed") !== "true";
       all("[data-k]").forEach(function (x) { x.setAttribute("aria-pressed", String(on && x === k)); });
       tags.dataset.only = on ? k.dataset.k : "";
     });
+  });
+
+  var rail = $("#rail");
+  all("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { rail.scrollBy({ left: b.dataset.go * (rail.children[1].offsetLeft - rail.children[0].offsetLeft), behavior: calm ? "auto" : "smooth" }); });
   });
 
   $("#more").addEventListener("click", function () {
