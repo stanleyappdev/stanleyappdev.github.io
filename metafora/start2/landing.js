@@ -110,6 +110,40 @@
     b.addEventListener("click", function () { rail.scrollBy({ left: b.dataset.go * (rail.children[1].offsetLeft - rail.children[0].offsetLeft), behavior: calm ? "auto" : "smooth" }); });
   });
 
+  // On a phone these two rows turn by themselves while they are on screen, with bars like in stories.
+  // The bar's CSS animation is the clock; the first touch hands the row over to the reader for good.
+  if (!calm && "IntersectionObserver" in window) [$(".know ol"), rail].forEach(function (row) {
+    var items = Array.from(row.children), now = 0, bars = document.createElement("p"), wait;
+    bars.className = "bars";
+    bars.setAttribute("aria-hidden", "true");
+    items.forEach(function () { bars.append(document.createElement("i")); });
+    row.before(bars);
+    var mark = function (n) {
+      now = n;
+      Array.from(bars.children).forEach(function (b, i) { b.className = i < n ? "done" : i === n ? "cur" : ""; });
+    };
+    var left = function (n) { return items[n].offsetLeft - items[0].offsetLeft; };
+    mark(0);
+    bars.addEventListener("animationend", function () {
+      if (bars.classList.contains("held")) return;
+      var n = (now + 1) % items.length;
+      mark(n);
+      row.scrollTo({ left: left(n), behavior: "smooth" });
+    });
+    ["pointerdown", "wheel", "keydown"].forEach(function (e) { row.addEventListener(e, function () { bars.classList.add("held"); }, { passive: true }); });
+    row.addEventListener("scroll", function () {
+      if (!bars.classList.contains("held")) return;
+      clearTimeout(wait);
+      wait = setTimeout(function () {
+        var near = 0;
+        items.forEach(function (x, i) { if (Math.abs(left(i) - row.scrollLeft) < Math.abs(left(near) - row.scrollLeft)) near = i; });
+        if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) near = items.length - 1;
+        mark(near);
+      }, 90);
+    }, { passive: true });
+    new IntersectionObserver(function (es) { bars.classList.toggle("run", es[0].isIntersecting); }, { threshold: .5 }).observe(row);
+  });
+
   $("#more").addEventListener("click", function () {
     $("#grid").classList.add("open");
     this.parentNode.hidden = true;

@@ -88,6 +88,11 @@ main > .approaches { background: var(--green); color: #f4f1de; }
 .rail li { flex: 0 0 auto; width: 372px; padding: 30px 30px 36px; border-radius: 6px; scroll-snap-align: start; overflow: hidden; } .rail .paper { box-shadow: inset 0 0 0 1px var(--line); }
 .rail h3 { font-size: 38px; letter-spacing: -.02em; } .rail .n { display: block; margin-top: 8px; font-weight: 700; font-size: 17px; } .rail p { margin-top: 2px; } .rail .phone { width: 276px; margin: 26px auto 0; }
 
+.bars { display: none; gap: 5px; } .bars i { position: relative; flex: 1; height: 4px; border-radius: 2px; background: #d9d0b4; overflow: hidden; }
+.bars i::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+.bars .done::after { transform: none; } .bars .cur::after { animation: bar var(--t, 4.5s) linear forwards paused; } .bars.run .cur::after { animation-play-state: running; } .bars.held .cur::after { animation: none; transform: none; }
+@keyframes bar { to { transform: none; } }
+
 main > .draw { max-width: none; overflow: hidden; background: var(--ink); color: #fff; padding-inline: max(40px, calc((100vw - 1240px) / 2)); display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 48px; align-items: center; }
 .deck { position: relative; min-height: 500px; display: grid; place-items: center; }
 .fan { position: relative; width: 100%; height: 440px; }
@@ -148,10 +153,10 @@ footer p { max-width: 60ch; } footer nav { display: flex; flex-wrap: wrap; gap: 
   .final .wrap { flex-direction: column; align-items: start; } .know .turn { grid-template-columns: minmax(0, 1fr); padding-inline: 40px; }
 }
 @media (max-width: 1100px) {
-  .know ol { display: flex; margin: 36px -40px 0; padding-inline: 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 40px; scrollbar-width: none; } .know ol::-webkit-scrollbar { display: none; } .know li { flex: 0 0 280px; scroll-snap-align: start; }
+  .know ol { display: flex; margin: 36px -40px 0; padding-inline: 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 40px; scrollbar-width: none; } .know ol::-webkit-scrollbar { display: none; } .know li { flex: 0 0 280px; scroll-snap-align: start; } .know .bars { display: flex; margin-top: 32px; } .know .bars + ol { margin-top: 16px; }
 }
 @media (max-width: 620px) {
-  .know ol { margin-inline: -20px; padding-inline: 20px; scroll-padding-left: 20px; } .know img { height: 320px; } .know .turn { margin-top: 56px; padding: 40px 20px; font-size: 19px; } .arrows { display: none; } .rail { margin-top: 28px; padding-inline: 20px; scroll-padding-inline: 20px; gap: 10px; } .rail li { width: 316px; padding: 24px 20px 28px; } .rail h3 { font-size: 32px; } .rail .phone { width: 252px; margin-top: 20px; }
+  .know ol { margin-inline: -20px; padding-inline: 20px; scroll-padding-left: 20px; } .know li { flex-basis: 100%; } .know img { height: 380px; } .know h3 { font-size: 30px; } .know li p { font-size: 18px; } .formats .bars { display: flex; margin: 26px 20px 0; --t: 6s; } .bars + .rail { margin-top: 16px; } .know .turn { margin-top: 56px; padding: 40px 20px; font-size: 19px; } .arrows { display: none; } .rail { padding-inline: 20px; scroll-padding-inline: 20px; gap: 10px; } .rail li { width: 316px; padding: 24px 20px 28px; } .rail h3 { font-size: 32px; } .rail .phone { width: 252px; margin-top: 20px; }
   .wrap { padding-inline: 20px; }
   h1 { font-size: clamp(36px, 10.4vw, 44px); }
   .hero .copy { padding: 12px 20px 26px; gap: 18px; } .lead { font-size: 18px; margin-top: 16px; } .act { margin-top: 22px; } .act .btn, .final .btn { width: 100%; }
