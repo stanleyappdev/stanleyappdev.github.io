@@ -12,6 +12,7 @@
 [data-look=sewing] { --main: #8fd1bd; --mint: #f6d58c; --pos: 40% 20%; --mpos: 88% 0; }
 [data-look=seashore] { --main: #8dbbe6; --blue: #f4c9b4; --pos: 50% 0; --mpos: 60% 0; }
 [data-look=primavesi] { --main: #cfa3dd; --pos: 50% 0; --mpos: 50% 0; }
+[data-look=arlesienne] { --main: #eec630; --mpos: 62% 0; }
 [data-look=tea] { --main: #f4a99a; --mint: #cfe0bf; --pos: 30% 10%; --mpos: 40% 0; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -158,7 +159,7 @@ footer p { max-width: 60ch; } footer nav { display: flex; flex-wrap: wrap; gap: 
   .wrap { padding-inline: 20px; }
   h1 { font-size: clamp(36px, 10.4vw, 44px); }
   .hero .copy { padding: 12px 20px 26px; gap: 18px; } .lead { font-size: 18px; margin-top: 16px; } .act { margin-top: 22px; } .act .btn, .final .btn { width: 100%; }
-  .art { height: 470px; } .art > img { object-position: var(--mpos); } .art .phone { left: 20px; width: 186px; top: 34%; } :is([data-look=sewing], [data-look=seashore]) .art { height: 540px; } :is([data-look=sewing], [data-look=seashore]) .art .phone { left: auto; right: 10px; width: 160px; top: 47%; }
+  .art { height: 470px; } .art > img { object-position: var(--mpos); } .art .phone { left: 20px; width: 186px; top: 34%; } :is([data-look=sewing], [data-look=seashore], [data-look=arlesienne]) .art { height: 540px; } :is([data-look=sewing], [data-look=seashore], [data-look=arlesienne]) .art .phone { left: auto; right: 10px; width: 160px; top: 47%; }
   main > .cloud { padding-top: 60px; } .tags { gap: 6px 14px; margin-top: 30px; } .tags button { font-size: 18px; } .tags .s2 { font-size: 24px; } .tags .s3 { font-size: 36px; } .tags .a, .tags .f { font-size: 15px; padding: 7px 12px; }
   /* Live cloud: one set of words at a time, word by word. A chosen kind lists all its words. */
   .tags.live:not([data-only=t], [data-only=a], [data-only=f]) { display: grid; gap: 0; }
